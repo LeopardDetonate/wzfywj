@@ -1,0 +1,39 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agrimarket-intelligence"
+version = "0.1.0"
+description = "Agricultural production and climate intelligence for Morocco"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.0,<2.0",
+    "pandas",
+    "numpy",
+    "requests",
+    "flask>=3.1,<4.0",
+    "gunicorn>=23,<27",
+    "streamlit>=1.40,<2.0",
+    "plotly>=5.24,<7.0",
+    "langgraph>=1.0,<2.0",
+    "langchain-core>=0.3,<2.0",
+    "scikit-learn>=1.5,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+llm = [
+    "langchain-groq>=0.3,<2.0",
+    "langchain-openai>=0.3,<2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
